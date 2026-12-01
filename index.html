@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>고니는 수리 중 | 스티브 잡부 · THE GON STUDIO</title>
+<meta name="description" content="집을 고치며 삶을 기록하는 잡부, 고니. 충북혁신도시 중심 집수리·시공. 공간, 사람, 일 그리고 삶." />
+<meta property="og:title" content="고니는 수리 중 | 스티브 잡부" />
+<meta property="og:description" content="고치는 일을 합니다. 그리고 그 너머의 이야기를 씁니다. 충북혁신도시 중심 집수리·시공 THE GON STUDIO" />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#1f1d1a" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f4efe6; --paper-2:#ebe4d6; --ink:#1f1d1a; --ink-2:#4a4640; --muted:#8a8378;
+    --accent:#e2591f; --accent-2:#f3a712; --line:rgba(31,29,26,.14);
+    --serif:"Noto Serif KR", serif; --sans:"Pretendard", -apple-system, system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .tag{display:inline-flex;align-items:center;gap:8px;color:var(--accent)}
+  .tag::before{content:"";width:22px;height:2px;background:var(--accent)}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(244,239,230,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+  .logo-mark{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:16px}
+  .logo small{font-weight:500;color:var(--muted);margin-left:2px}
+  nav.links{display:flex;gap:28px;font-size:15px;color:var(--ink-2)}
+  nav.links a:hover{color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;transition:.2s;border:1.5px solid var(--ink);cursor:pointer;font-family:inherit}
+  .btn-dark{background:var(--ink);color:var(--paper)}
+  .btn-dark:hover{background:var(--accent);border-color:var(--accent)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .nav .btn{padding:9px 16px;font-size:14px}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%);opacity:.7}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;padding-top:96px;padding-bottom:96px;align-items:center}
+  .hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(40px,6vw,72px);line-height:1.18;letter-spacing:-.03em;margin:22px 0 26px}
+  .hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(226,89,31,.28) 62%)}
+  .hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:34em}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+  .words{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .words span{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:rgba(255,255,255,.5)}
+
+  .card-id{background:var(--ink);color:var(--paper);border-radius:22px;padding:28px;box-shadow:0 30px 60px -30px rgba(31,29,26,.55);transform:rotate(2deg);position:relative}
+  .card-id::after{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(243,167,18,.85);border-radius:3px}
+  .card-id .top{display:flex;justify-content:space-between;align-items:center;color:#bdb5a6}
+  .card-id h3{font-family:var(--serif);font-size:30px;margin:22px 0 4px;letter-spacing:-.02em}
+  .card-id .role{color:#bdb5a6;font-size:14px}
+  .card-id dl{margin-top:24px;border-top:1px dashed rgba(244,239,230,.25);padding-top:18px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:14px}
+  .card-id dt{color:#8f877a}
+  .card-id .stat{display:flex;gap:14px;margin-top:22px}
+  .card-id .stat div{flex:1;background:rgba(244,239,230,.07);border-radius:14px;padding:14px}
+  .card-id .stat b{display:block;font-size:26px;font-family:var(--serif);color:var(--accent-2)}
+  .card-id .stat small{color:#bdb5a6;font-size:12px}
+
+  /* sections */
+  section{padding:110px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:56px;flex-wrap:wrap}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(30px,4vw,46px);line-height:1.25;letter-spacing:-.03em;margin-top:14px}
+  .sec-head p{color:var(--ink-2);max-width:30em}
+
+  /* story */
+  .story{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+  .story blockquote{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);line-height:1.6;letter-spacing:-.02em;position:sticky;top:110px}
+  .story blockquote::before{content:"“";display:block;font-size:90px;line-height:.6;color:var(--accent);margin-bottom:12px}
+  .story blockquote cite{display:block;margin-top:22px;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted)}
+  .story .body p{font-size:18px;color:var(--ink-2);margin-bottom:22px}
+  .story .body p strong{color:var(--ink)}
+  .timeline{margin-top:36px;border-left:2px solid var(--ink);padding-left:24px;display:grid;gap:22px}
+  .timeline div{position:relative}
+  .timeline div::before{content:"";position:absolute;left:-31px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+  .timeline div.now::before{background:var(--accent);border-color:var(--accent)}
+  .timeline b{display:block;font-size:16px}
+  .timeline span{color:var(--muted);font-size:14px}
+
+  /* services */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .svc article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 28px;transition:.25s;position:relative;overflow:hidden}
+  .svc article:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(31,29,26,.35)}
+  .svc .num{font-family:var(--mono);font-size:13px;color:var(--accent)}
+  .svc h3{font-family:var(--serif);font-size:28px;margin:18px 0 6px;letter-spacing:-.02em}
+  .svc h4{font-size:15px;color:var(--muted);font-weight:600;margin-bottom:16px}
+  .svc p{color:var(--ink-2);font-size:16px}
+  .svc ul{list-style:none;margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+  .svc li{font-size:13px;padding:5px 11px;background:var(--paper);border-radius:999px}
+  .area{margin-top:28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:22px 28px;border-radius:20px;background:var(--paper-2)}
+  .area b{font-size:17px}
+  .area span{color:var(--ink-2)}
+
+  /* process */
+  .process{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
+  .process div{padding:26px 22px;border-top:2px solid var(--ink);position:relative}
+  .process div::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-size:13px;color:var(--accent)}
+  .process b{display:block;font-size:19px;margin:10px 0 6px}
+  .process span{font-size:15px;color:var(--ink-2)}
+
+  /* series */
+  .dark{background:var(--ink);color:var(--paper)}
+  .dark .sec-head p{color:#bdb5a6}
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .note{background:#2a2723;border:1px solid rgba(244,239,230,.08);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px}
+  .note .hd{display:flex;justify-content:space-between;color:#8f877a}
+  .note p{font-size:17px;line-height:1.75;color:#e9e2d4;flex:1}
+  .note .tg{color:var(--accent-2);font-size:14px}
+  .follow{margin-top:44px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:30px 32px;border-radius:22px;background:linear-gradient(120deg,#2a2723,#34302a);border:1px solid rgba(244,239,230,.08)}
+  .follow .big{font-family:var(--serif);font-size:44px;color:var(--accent-2);line-height:1}
+  .follow .btn{border-color:var(--paper);color:var(--ink);background:var(--paper)}
+  .follow .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* contact */
+  .contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px}
+  .quick{display:grid;gap:14px;margin-top:30px}
+  .quick a{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-radius:18px;background:#fff;border:1px solid var(--line);transition:.2s}
+  .quick a:hover{border-color:var(--ink);transform:translateX(4px)}
+  .quick a b{display:block;font-size:17px}
+  .quick a span{font-size:14px;color:var(--muted)}
+  .quick a i{font-style:normal;font-size:20px}
+  form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px;display:grid;gap:18px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{display:grid;gap:8px;font-size:14px;font-weight:600}
+  input,select,textarea{font:inherit;font-weight:400;font-size:16px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);outline:none;transition:.15s;width:100%}
+  input:focus,select:focus,textarea:focus{border-color:var(--ink);background:#fff}
+  textarea{min-height:140px;resize:vertical}
+  .agree{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--ink-2)}
+  .agree input{width:18px;height:18px;accent-color:var(--accent)}
+  .status{font-size:15px;min-height:1.5em}
+  .status.ok{color:#2f7d4a}.status.err{color:#c0392b}
+  form .btn{width:100%;padding:16px}
+
+  footer{padding:48px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    nav.links{display:none}
+    .hero .wrap,.story,.contact{grid-template-columns:1fr}
+    .hero .wrap{padding-top:64px;padding-bottom:72px}
+    .card-id{transform:none;max-width:420px}
+    .svc,.notes{grid-template-columns:1fr}
+    .process{grid-template-columns:1fr 1fr}
+    .story blockquote{position:static}
+    section{padding:80px 0}
+    .row{grid-template-columns:1fr}
+    form{padding:24px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="logo-mark">고</span>고니는 수리 중 <small>| 스티브 잡부</small></a>
+    <nav class="links">
+      <a href="#story">이야기</a>
+      <a href="#work">하는 일</a>
+      <a href="#series">인생 수리</a>
+      <a href="#contact">문의</a>
+    </nav>
+    <a href="#contact" class="btn btn-dark">수리 문의</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="mono tag">THE GON STUDIO · MAKE · REPAIR · RESTORE</span>
+        <h1>고치는 일을 합니다.<br/>그리고 그 너머의<br/><em>이야기</em>를 씁니다.</h1>
+        <p class="lead">낡은 건 뜯어내고, 망가진 건 고치고, 불편한 공간은 조금씩 바꿉니다. 충북혁신도시에서 집을 고치며 삶을 기록하는 잡부, 고니입니다.</p>
+        <div class="words"><span>공간</span><span>사람</span><span>일</span><span>삶</span></div>
+        <div class="cta">
+          <a href="#contact" class="btn btn-dark">우리 집 수리 문의하기 →</a>
+          <a href="https://www.threads.com/@surigon2" target="_blank" rel="noopener" class="btn btn-ghost">스레드에서 만나기</a>
+        </div>
+      </div>
+      <aside class="card-id reveal" aria-label="고니 소개 카드">
+        <div class="top"><span class="mono">WORKER ID</span><span class="mono">@surigon2</span></div>
+        <h3>고니</h3>
+        <div class="role">스티브 잡부 · 집수리 & 시공</div>
+        <dl>
+          <dt>활동 지역</dt><dd>충북혁신도시 중심</dd>
+          <dt>하는 일</dt><dd>수리 · 시공 · 공간 개선</dd>
+          <dt>기록 중</dt><dd>고니의 인생 수리</dd>
+        </dl>
+        <div class="stat">
+          <div><b>520+</b><small>스레드 팔로워</small></div>
+          <div><b>2026.10</b><small>기록 시작</small></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="wrap story">
+      <blockquote class="reveal">
+        남의 집은 고칠 수 있었지만, 내 인생은 어디서부터 손대야 할지 몰랐다.
+        <cite>고니, 스레드 첫 글 「스레드라는 정글에 들어왔다」 중에서</cite>
+      </blockquote>
+      <div class="body reveal">
+        <span class="mono tag">ABOUT</span>
+        <h2 style="font-family:var(--serif);font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;line-height:1.3;margin:14px 0 28px">평생 남의 집을 고쳐 온 사람이<br/>이제 자기 인생을 고치기 시작했습니다.</h2>
+        <p>남의 집은 어디가 문제인지 비교적 잘 보였습니다. 무엇을 걷어내고 무엇을 다시 세워야 하는지도 알았죠. 그런데 정작 <strong>내 삶은 오랫동안 돌보지 못했습니다.</strong></p>
+        <p>그래서 조금 늦었더라도 저를 들여다보기로 했습니다. 낡은 생각은 걷어내고, 무너진 자신감은 다시 세우고, 미뤄 둔 꿈에는 작은 문이라도 달아 보려고요.</p>
+        <p>단톡방에서 말하는 것도 두려운 내향적인 사람이지만, 매일 조금씩 기록합니다. <strong>고치다 보면 조금씩 달라진다는 것</strong>, 그것 하나는 확실히 알거든요.</p>
+        <div class="timeline">
+          <div><b>집을 고치는 잡부로 살아온 시간</b><span>뜯고, 고치고, 바꾸며 수많은 집을 만났습니다</span></div>
+          <div><b>2026년 10월 10일 · 스레드 시작</b><span>「고니의 인생 수리」 첫 기록</span></div>
+          <div class="now"><b>지금 · 팔로워 520명과 함께</b><span>집도, 삶도 수리 중입니다</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="mono tag">WHAT I DO</span><h2>뜯고, 고치고, 바꿉니다.</h2></div>
+        <p>크고 화려한 공사보다, 매일 쓰는 공간의 불편함을 해결하는 일을 합니다. 작은 수리도 편하게 물어보세요.</p>
+      </div>
+      <div class="svc">
+        <article class="reveal">
+          <span class="num">01 / RESTORE</span>
+          <h3>뜯어내고</h3>
+          <h4>철거 · 정리</h4>
+          <p>낡고 망가진 것을 깔끔하게 걷어냅니다. 다시 세우기 전에 무엇을 남기고 무엇을 덜어낼지부터 함께 봅니다.</p>
+          <ul><li>부분 철거</li><li>노후 자재 교체 준비</li><li>현장 정리</li></ul>
+        </article>
+        <article class="reveal">
+          <span class="num">02 / REPAIR</span>
+          <h3>고치고</h3>
+          <h4>집수리 · 보수</h4>
+          <p>문이 안 닫히고, 무언가 새고, 흔들리는 곳. 생활 속 고장과 하자를 현장에서 직접 확인하고 고칩니다.</p>
+          <ul><li>생활 수리</li><li>하자 보수</li><li>교체 · 설치</li></ul>
+        </article>
+        <article class="reveal">
+          <span class="num">03 / MAKE</span>
+          <h3>바꿉니다</h3>
+          <h4>시공 · 공간 개선</h4>
+          <p>불편한 공간을 쓰기 좋은 공간으로. 생활 동선과 예산에 맞춰 필요한 만큼만, 단단하게 바꿉니다.</p>
+          <ul><li>부분 인테리어</li><li>공간 디자인 상담</li><li>맞춤 제작</li></ul>
+        </article>
+      </div>
+      <div class="area reveal">
+        <span class="mono tag">AREA</span>
+        <b>충북혁신도시(진천 · 음성) 중심</b>
+        <span>그 외 지역은 문의 주시면 일정과 거리를 보고 안내해 드립니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="mono tag">PROCESS</span><h2>이렇게 진행됩니다.</h2></div>
+        <p>처음부터 끝까지 고니가 직접 보고, 직접 설명드립니다.</p>
+      </div>
+      <div class="process reveal">
+        <div><b>문의</b><span>문의 폼, 전화, 카카오톡, 스레드 DM 어디든 편하게</span></div>
+        <div><b>현장 확인</b><span>사진이나 방문으로 상태를 정확히 확인</span></div>
+        <div><b>견적 안내</b><span>필요한 작업과 비용을 솔직하게 설명</span></div>
+        <div><b>수리 · 시공</b><span>약속한 일정에 꼼꼼하게 작업</span></div>
+        <div><b>마무리 점검</b><span>정리까지 끝내고 함께 확인</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERIES -->
+  <section id="series" class="dark">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="mono tag">LIFE REPAIR LOG</span><h2>고니의 인생 수리</h2></div>
+        <p>집을 고치는 사람이 자기 삶을 고쳐 가는 기록. 스레드에 매일 조금씩 남기고 있습니다.</p>
+      </div>
+      <div class="notes">
+        <div class="note reveal">
+          <div class="hd mono"><span>#고니의인생수리</span><span>10.10</span></div>
+          <p>완벽하게 새로워지지 않아도 괜찮다. 금이 간 자리를 메우고, 흔들리는 곳을 다시 붙잡다 보면 언젠가는 지금보다 나은 내가 되어 있을 테니까.</p>
+          <span class="tg">오늘부터 시작해 보려 한다.</span>
+        </div>
+        <div class="note reveal">
+          <div class="hd mono"><span>#고니생각</span><span>LOG</span></div>
+          <p>나에게 가장 두려운 건 불특정 다수였다. 그래도 매일 이곳에서 떠드는 건 살아남기 위해서다. 브랜딩? 마케팅? 그런 건 잘 모르겠다.</p>
+          <span class="tg">내향인의 생존 기록</span>
+        </div>
+        <div class="note reveal">
+          <div class="hd mono"><span>#일상수리</span><span>LOG</span></div>
+          <p>첫날이고 해서 한 시간 동안 걷기만 했는데, 땀 한 방울 안 나면 뭔가 잘못된 거 맞지?</p>
+          <span class="tg">몸부터 수리 중입니다</span>
+        </div>
+      </div>
+      <div class="follow reveal">
+        <div>
+          <div class="big">520+</div>
+          <div style="color:#bdb5a6;margin-top:8px">2026년 10월에 시작해서 지금 함께하는 이웃들</div>
+        </div>
+        <a class="btn" href="https://www.threads.com/@surigon2" target="_blank" rel="noopener">@surigon2 팔로우하기 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact">
+      <div class="reveal">
+        <span class="mono tag">CONTACT</span>
+        <h2 style="font-family:var(--serif);font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.25;margin-top:14px">어디가 불편하신가요?</h2>
+        <p style="color:var(--ink-2);margin-top:16px;font-size:17px">작은 수리도 괜찮습니다. 문의를 남겨 주시면 확인 후 직접 연락드릴게요.</p>
+        <div class="quick">
+          <a href="tel:01095695575"><div><b>전화하기</b><span>010-9569-5575</span></div><i>☎</i></a>
+          <a href="https://open.kakao.com/o/sPZKf3Ei" target="_blank" rel="noopener"><div><b>카카오톡 문의</b><span>오픈채팅으로 사진과 함께</span></div><i>↗</i></a>
+          <a href="https://www.threads.com/@surigon2" target="_blank" rel="noopener"><div><b>스레드 DM</b><span>@surigon2</span></div><i>@</i></a>
+        </div>
+      </div>
+      <form id="inquiry" class="reveal" novalidate>
+        <div class="row">
+          <label>이름<input name="name" required maxlength="40" placeholder="홍길동" /></label>
+          <label>연락처<input name="phone" required maxlength="30" inputmode="tel" placeholder="010-0000-0000" /></label>
+        </div>
+        <div class="row">
+          <label>지역<input name="area" maxlength="60" placeholder="예: 진천군 덕산읍" /></label>
+          <label>문의 유형
+            <select name="category">
+              <option>집수리 · 보수</option>
+              <option>철거 · 정리</option>
+              <option>시공 · 공간 개선</option>
+              <option>기타 문의</option>
+            </select>
+          </label>
+        </div>
+        <label>내용<textarea name="message" required maxlength="2000" placeholder="어떤 곳이 어떻게 불편하신지 편하게 적어 주세요."></textarea></label>
+        <label class="agree"><input type="checkbox" name="agree" required /> 상담을 위한 개인정보(이름, 연락처) 수집에 동의합니다.</label>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+        <button class="btn btn-dark" type="submit">문의 남기기</button>
+        <div class="status" id="status" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">THE GON STUDIO</b> · 고니는 수리 중 | 스티브 잡부</div>
+    <div>충북혁신도시 중심 집수리 · 시공 · © <span id="yr"></span> 고니</div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // inquiry form -> Supabase
+  const form = document.getElementById('inquiry');
+  const statusEl = document.getElementById('status');
+  const setStatus = (msg, cls) => { statusEl.textContent = msg; statusEl.className = 'status ' + (cls || ''); };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    if (fd.get('website')) return; // bot trap
+    if (!fd.get('name')?.trim() || !fd.get('phone')?.trim() || !fd.get('message')?.trim()) return setStatus('이름, 연락처, 내용을 입력해 주세요.', 'err');
+    if (!fd.get('agree')) return setStatus('개인정보 수집에 동의해 주세요.', 'err');
+
+    const cfg = window.GON_CONFIG || {};
+    if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) {
+      return setStatus('지금은 온라인 문의를 받을 수 없어요. 전화나 카카오톡으로 연락 주세요.', 'err');
+    }
+    const btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = '보내는 중...';
+    try {
+      const res = await fetch(cfg.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/inquiries', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: cfg.SUPABASE_ANON_KEY,
+          Authorization: 'Bearer ' + cfg.SUPABASE_ANON_KEY,
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify({
+          name: fd.get('name').trim(),
+          phone: fd.get('phone').trim(),
+          area: (fd.get('area') || '').trim() || null,
+          category: fd.get('category'),
+          message: fd.get('message').trim()
+        })
+      });
+      if (!res.ok) throw new Error(await res.text());
+      form.reset();
+      setStatus('문의가 접수됐어요. 확인하고 직접 연락드릴게요. 감사합니다!', 'ok');
+    } catch (err) {
+      console.error(err);
+      setStatus('전송에 실패했어요. 잠시 후 다시 시도하시거나 전화로 연락 주세요.', 'err');
+    } finally {
+      btn.disabled = false; btn.textContent = '문의 남기기';
+    }
+  });
+</script>
+</body>
+</html>
