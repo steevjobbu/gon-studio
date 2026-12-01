@@ -2,5 +2,7 @@
 // 데이터 보호는 supabase.sql의 권한 설정(방문자는 문의 '추가'만 가능)으로 합니다.
 window.GON_CONFIG = {
   SUPABASE_URL: "https://znprpfvzdgwyebiuzlug.supabase.co",
-  SUPABASE_ANON_KEY: "sb_publishable_RADOzl8w-RGGXTkjXEQqAQ_TAeSP3Hd"
+  SUPABASE_ANON_KEY: "sb_publishable_RADOzl8w-RGGXTkjXEQqAQ_TAeSP3Hd",
+  // 블로그 주소가 생기면 여기에 넣으면 페이지에 자동으로 표시됩니다. 예: "https://blog.naver.com/아이디"
+  BLOG_URL: ""
 };

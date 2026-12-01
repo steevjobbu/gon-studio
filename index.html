@@ -141,7 +141,22 @@
   .status.ok{color:#2f7d4a}.status.err{color:#c0392b}
   form .btn{width:100%;padding:16px}
 
+  /* channels */
+  .channels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .ch{display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:20px;background:#fff;border:1px solid var(--line);transition:.2s}
+  .ch:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 20px 40px -24px rgba(31,29,26,.35)}
+  .ch .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff}
+  .ch .ic svg{width:24px;height:24px}
+  .ch b{font-size:18px}
+  .ch span{color:var(--muted);font-size:14px}
+  .ch em{font-style:normal;margin-top:auto;font-size:14px;font-weight:700;color:var(--accent)}
+  .ic.th{background:#111}.ic.ig{background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4)}.ic.yt{background:#ff0000}.ic.bl{background:#03c75a}
+  .ch.soon{opacity:.55;pointer-events:none}
+  @media (max-width:900px){.channels{grid-template-columns:1fr 1fr}}
+
   footer{padding:48px 0;color:var(--muted);font-size:14px}
+  footer .sns{display:flex;gap:14px}
+  footer .sns a:hover{color:var(--accent)}
   footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
@@ -170,6 +185,7 @@
       <a href="#story">이야기</a>
       <a href="#work">하는 일</a>
       <a href="#series">인생 수리</a>
+      <a href="#channels">채널</a>
       <a href="#contact">문의</a>
     </nav>
     <a href="#contact" class="btn btn-dark">수리 문의</a>
@@ -318,6 +334,38 @@
     </div>
   </section>
 
+  <!-- CHANNELS -->
+  <section id="channels">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="mono tag">CHANNELS</span><h2>어디서든 고니를 만나세요.</h2></div>
+        <p>일하는 현장, 고친 공간, 그리고 삶의 기록을 채널마다 조금씩 다르게 남기고 있습니다.</p>
+      </div>
+      <div class="channels">
+        <a class="ch reveal" href="https://www.threads.com/@surigon2" target="_blank" rel="noopener">
+          <div class="ic th"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 11.2c-.1 0-.2-.1-.3-.1-.2-3-1.8-4.7-4.6-4.7-1.6 0-3 .7-3.8 2l1.5 1c.6-.9 1.6-1.1 2.3-1.1 1 0 1.7.3 2.2.8.3.4.6 1 .7 1.7-.8-.1-1.6-.2-2.5-.1-2.5.1-4.1 1.6-4 3.6.1 1 .6 1.9 1.4 2.4.7.5 1.6.7 2.6.6 1.3-.1 2.3-.5 3-1.4.5-.7.9-1.5 1-2.6.6.4 1.1.9 1.3 1.5.4 1 .4 2.6-.9 3.9-1.1 1.1-2.5 1.6-4.6 1.6-2.3 0-4.1-.8-5.2-2.2C5.6 16.6 5 14.6 5 12s.6-4.6 1.7-6c1.1-1.4 2.9-2.1 5.2-2.2 2.4 0 4.2.8 5.4 2.2.6.7 1 1.6 1.3 2.6l1.8-.5c-.4-1.3-.9-2.4-1.7-3.4C17.2 3 15 2 12 2 9.1 2 6.8 2.9 5.3 4.8 3.9 6.5 3.2 8.9 3.2 12s.7 5.5 2.1 7.2C6.8 21.1 9.1 22 12 22c2.6 0 4.4-.7 5.9-2.2 2-2 1.9-4.4 1.3-5.9-.5-1.1-1.4-2-2.6-2.7zm-4.4 4.1c-1.1.1-2.2-.4-2.3-1.4 0-.8.6-1.6 2.3-1.7h.6c.6 0 1.2.1 1.8.2-.2 2.4-1.3 2.8-2.4 2.9z"/></svg></div>
+          <div><b>스레드</b><br/><span>@surigon2 · 고니의 인생 수리</span></div>
+          <em>팔로우하기 →</em>
+        </a>
+        <a class="ch reveal" href="https://instagram.com/thegonstudio" target="_blank" rel="noopener">
+          <div class="ic ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
+          <div><b>인스타그램</b><br/><span>@thegonstudio · 시공 현장 기록</span></div>
+          <em>보러가기 →</em>
+        </a>
+        <a class="ch reveal" href="https://www.youtube.com/@with_gon2" target="_blank" rel="noopener">
+          <div class="ic yt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg></div>
+          <div><b>유튜브</b><br/><span>더 곤 스튜디오 · @with_gon2</span></div>
+          <em>구독하기 →</em>
+        </a>
+        <a class="ch reveal" id="blog-link" href="" target="_blank" rel="noopener">
+          <div class="ic bl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5l-3 3-3-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3.5 4v5h1.6c1.4 0 2.2-.6 2.2-1.5 0-.6-.3-1-.9-1.2.4-.2.7-.6.7-1.1 0-.8-.7-1.2-1.9-1.2H7.5zm1.2.9h.6c.5 0 .8.2.8.5s-.3.6-.8.6h-.6V8.9zm0 2h.8c.6 0 .9.2.9.6s-.3.6-.9.6h-.8v-1.2zM13 8v5h3.2v-1H14.2V8H13z"/></svg></div>
+          <div><b>블로그</b><br/><span id="blog-desc">수리 이야기와 생활 팁</span></div>
+          <em>읽으러 가기 →</em>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section id="contact">
     <div class="wrap contact">
@@ -329,6 +377,7 @@
           <a href="tel:01095695575"><div><b>전화하기</b><span>010-9569-5575</span></div><i>☎</i></a>
           <a href="https://open.kakao.com/o/sPZKf3Ei" target="_blank" rel="noopener"><div><b>카카오톡 문의</b><span>오픈채팅으로 사진과 함께</span></div><i>↗</i></a>
           <a href="https://www.threads.com/@surigon2" target="_blank" rel="noopener"><div><b>스레드 DM</b><span>@surigon2</span></div><i>@</i></a>
+          <a href="mailto:jinyzzang3721@naver.com"><div><b>이메일</b><span>jinyzzang3721@naver.com</span></div><i>✉</i></a>
         </div>
       </div>
       <form id="inquiry" class="reveal" novalidate>
@@ -360,6 +409,7 @@
 <footer>
   <div class="wrap">
     <div><b style="color:var(--ink)">THE GON STUDIO</b> · 고니는 수리 중 | 스티브 잡부</div>
+    <div class="sns"><a href="https://www.threads.com/@surigon2" target="_blank" rel="noopener">Threads</a><a href="https://instagram.com/thegonstudio" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@with_gon2" target="_blank" rel="noopener">YouTube</a><a id="blog-foot" href="" target="_blank" rel="noopener">Blog</a></div>
     <div>충북혁신도시 중심 집수리 · 시공 · © <span id="yr"></span> 고니</div>
   </div>
 </footer>
@@ -367,6 +417,14 @@
 <script src="config.js"></script>
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // 블로그 주소는 config.js의 BLOG_URL로 관리 (비어 있으면 '준비 중' 표시)
+  (function(){
+    const blog = (window.GON_CONFIG || {}).BLOG_URL;
+    const card = document.getElementById('blog-link'), foot = document.getElementById('blog-foot');
+    if (blog) { card.href = blog; foot.href = blog; }
+    else { card.classList.add('soon'); card.removeAttribute('href'); document.getElementById('blog-desc').textContent = '곧 오픈해요'; card.querySelector('em').textContent = '준비 중'; foot.remove(); }
+  })();
 
   // reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
