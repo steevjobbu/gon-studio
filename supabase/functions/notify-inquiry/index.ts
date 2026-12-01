@@ -62,7 +62,10 @@ async function saveTokens(t: { access_token: string; refresh_token?: string; exp
   const row: Record<string, unknown> = { id: 1, access_token: t.access_token, expires_at: new Date(Date.now() + (t.expires_in - 60) * 1000).toISOString(), updated_at: new Date().toISOString() };
   if (t.refresh_token) row.refresh_token = t.refresh_token;
   if (t.refresh_token_expires_in) row.refresh_expires_at = new Date(Date.now() + t.refresh_token_expires_in * 1000).toISOString();
-  const { error } = await db.from("kakao_tokens").upsert(row);
+  // 갱신 시에는 refresh_token이 안 올 수 있어서 기존 행을 update
+  const { error } = t.refresh_token
+    ? await db.from("kakao_tokens").upsert(row)
+    : await db.from("kakao_tokens").update(row).eq("id", 1);
   if (error) throw new Error("save token: " + error.message);
 }
 async function kakaoToken(params: Record<string, string>) {
@@ -122,7 +125,8 @@ Deno.serve(async (req) => {
       if (!code) return html(`<h2>카카오 연결이 취소됐어요</h2><p>${esc(url.searchParams.get("error_description") ?? "")}</p>`, 400);
       const j = await kakaoToken({ grant_type: "authorization_code", redirect_uri: REDIRECT_URI, code });
       await saveTokens(j);
-      return html("<h2>카카오톡 알림 연결 완료!</h2><p>이제 새 문의가 들어오면 카카오톡 '나와의 채팅'으로 알려드려요.</p>");
+      // Supabase 기본 도메인은 HTML을 보여주지 않아서 사이트로 돌려보냄
+      return Response.redirect(`${SITE_URL}/?kakao=connected`, 302);
     }
 
     // 이하 내부 호출 전용
