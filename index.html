@@ -418,6 +418,15 @@
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
 
+  // 카카오 알림 연결 완료 안내 (관리자용)
+  if (new URLSearchParams(location.search).get('kakao') === 'connected') {
+    const t = document.createElement('div');
+    t.textContent = '카카오톡 알림 연결 완료! 이제 새 문의가 오면 카톡으로 알려드려요.';
+    t.style.cssText = 'position:fixed;left:50%;top:84px;transform:translateX(-50%);background:#1f1d1a;color:#f4efe6;padding:14px 22px;border-radius:999px;z-index:99;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25)';
+    document.body.appendChild(t); setTimeout(() => t.remove(), 6000);
+    history.replaceState(null, '', location.pathname);
+  }
+
   // 블로그 주소는 config.js의 BLOG_URL로 관리 (비어 있으면 '준비 중' 표시)
   (function(){
     const blog = (window.GON_CONFIG || {}).BLOG_URL;
