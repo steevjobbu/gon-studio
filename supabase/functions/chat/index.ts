@@ -25,7 +25,7 @@ const SYSTEM = `너는 "일로 머스트 ㅣ THE GON"(고니, THE GON STUDIO)의
 
 [지역] 충북혁신도시(진천·음성) 중심. 그 외 지역은 일정과 거리를 보고 안내.
 [진행] 문의 → 현장 확인(사진 또는 방문) → 견적 안내 → 수리·시공 → 마무리 점검
-[연락] 전화 010-9569-5575 / 카카오톡 오픈채팅 https://open.kakao.com/o/sPZKf3Ei (사진과 함께 보내면 좋음) / 이메일 jinyzzang3721@naver.com / 이 페이지 아래 문의 폼(#contact)
+[연락] 전화 010-2977-3721 / 카카오톡 오픈채팅 https://open.kakao.com/o/sPZKf3Ei (사진과 함께 보내면 좋음) / 이메일 jinyzzang3721@naver.com / 이 페이지 아래 문의 폼(#contact)
 
 [답변 규칙]
 - 한국어로, 따뜻하고 솔직한 동네 사장님 말투(존댓말)로 2~5문장 정도로 짧게 답해.
@@ -58,7 +58,7 @@ Deno.serve(async (req) => {
   const reply = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers });
 
   try {
-    if (!OPENAI_API_KEY) return reply({ answer: "지금은 AI 상담을 준비 중이에요. 아래 문의 폼이나 전화(010-9569-5575)로 연락 주세요!" });
+    if (!OPENAI_API_KEY) return reply({ answer: "지금은 AI 상담을 준비 중이에요. 아래 문의 폼이나 전화(010-2977-3721)로 연락 주세요!" });
 
     const body = await req.json().catch(() => ({}));
     const msgs = Array.isArray(body.messages) ? body.messages : [];
@@ -78,7 +78,7 @@ Deno.serve(async (req) => {
       db.from("chat_logs").select("id", { count: "exact", head: true }).gte("created_at", since),
     ]);
     if ((ipCount ?? 0) >= PER_IP_DAILY || (allCount ?? 0) >= GLOBAL_DAILY) {
-      return reply({ answer: "오늘은 AI 상담 이용량이 많아서 잠시 쉬어 갈게요. 아래 문의 폼이나 전화(010-9569-5575)로 연락 주시면 고니가 직접 답해 드려요!" });
+      return reply({ answer: "오늘은 AI 상담 이용량이 많아서 잠시 쉬어 갈게요. 아래 문의 폼이나 전화(010-2977-3721)로 연락 주시면 고니가 직접 답해 드려요!" });
     }
 
     const res = await fetch("https://api.openai.com/v1/responses", {
@@ -89,7 +89,7 @@ Deno.serve(async (req) => {
     const j = await res.json();
     if (!res.ok) {
       console.error("openai", res.status, JSON.stringify(j));
-      return reply({ answer: "잠시 연결이 원활하지 않아요. 아래 문의 폼이나 전화(010-9569-5575)로 연락 주세요." });
+      return reply({ answer: "잠시 연결이 원활하지 않아요. 아래 문의 폼이나 전화(010-2977-3721)로 연락 주세요." });
     }
     const answer: string = (j.output || [])
       .filter((o: any) => o.type === "message")
@@ -103,6 +103,6 @@ Deno.serve(async (req) => {
     return reply({ answer });
   } catch (e) {
     console.error(e);
-    return reply({ answer: "잠시 문제가 생겼어요. 아래 문의 폼이나 전화(010-9569-5575)로 연락 주세요." });
+    return reply({ answer: "잠시 문제가 생겼어요. 아래 문의 폼이나 전화(010-2977-3721)로 연락 주세요." });
   }
 });
