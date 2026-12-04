@@ -4,5 +4,7 @@ window.GON_CONFIG = {
   SUPABASE_URL: "https://znprpfvzdgwyebiuzlug.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_RADOzl8w-RGGXTkjXEQqAQ_TAeSP3Hd",
   // 블로그 주소가 생기면 여기에 넣으면 페이지에 자동으로 표시됩니다. 예: "https://blog.naver.com/아이디"
-  BLOG_URL: ""
+  BLOG_URL: "",
+  // AI 상담 챗봇 (Supabase Edge Function). 비워 두면 챗봇 버튼이 숨겨집니다.
+  CHAT_URL: ""
 };
