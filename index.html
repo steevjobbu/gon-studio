@@ -243,7 +243,7 @@
           <dt>기록 중</dt><dd>글테리어 · 고니의 인생 수리</dd>
         </dl>
         <div class="stat">
-          <div><b>524+</b><small>스레드 팔로워</small></div>
+          <div><b data-followers="{n}+">536+</b><small>스레드 팔로워</small></div>
           <div><b>2026.10</b><small>기록 시작</small></div>
         </div>
       </aside>
@@ -266,7 +266,7 @@
         <div class="timeline">
           <div><b>집을 고치는 잡부로 살아온 시간</b><span>뜯고, 고치고, 바꾸며 수많은 집을 만났습니다</span></div>
           <div><b>2026년 10월 10일 · 스레드 시작</b><span>「고니의 인생 수리」 첫 기록</span></div>
-          <div class="now"><b>지금 · 팔로워 524명과 함께</b><span>집도, 삶도 수리 중입니다</span></div>
+          <div class="now"><b data-followers="지금 · 팔로워 {n}명과 함께">지금 · 팔로워 536명과 함께</b><span>집도, 삶도 수리 중입니다</span></div>
         </div>
       </div>
     </div>
@@ -353,7 +353,7 @@
       </div>
       <div class="follow reveal">
         <div>
-          <div class="big">524+</div>
+          <div class="big" data-followers="{n}+">536+</div>
           <div style="color:#bdb5a6;margin-top:8px">2026년 10월에 시작해서 지금 함께하는 이웃들</div>
         </div>
         <a class="btn" href="https://www.threads.com/@illo_must" target="_blank" rel="noopener">@illo_must 팔로우하기 →</a>
@@ -556,6 +556,14 @@
       btn.disabled = false; btn.textContent = '문의 남기기';
     }
   });
+</script>
+<script>
+/* Threads 팔로워 수 자동 업데이트 (/api/followers, 1시간 캐시). 실패하면 위에 적힌 숫자를 그대로 둡니다. */
+fetch('/api/followers').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+  if (!d || !d.followers) return;
+  var n = Number(d.followers).toLocaleString('ko-KR');
+  document.querySelectorAll('[data-followers]').forEach(function (el) { el.textContent = el.getAttribute('data-followers').replace('{n}', n); });
+}).catch(function () {});
 </script>
 </body>
 </html>
