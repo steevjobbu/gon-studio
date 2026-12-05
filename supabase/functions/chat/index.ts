@@ -1,4 +1,4 @@
-// 일로 머스트 ㅣ THE GON: 홈페이지 AI 상담 챗봇 (OpenAI)
+// 하루빌더 ㅣ HARUBUILDER: 홈페이지 AI 상담 챗봇 (OpenAI)
 // POST /chat  { messages: [{ role: "user" | "assistant", content: string }] }
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -13,9 +13,9 @@ const SERVICE_KEY = env("SUPABASE_SERVICE_ROLE_KEY") || (() => {
 })();
 const db = createClient(env("SUPABASE_URL"), SERVICE_KEY, { auth: { persistSession: false } });
 
-const SYSTEM = `너는 "일로 머스트 ㅣ THE GON"(고니, THE GON STUDIO)의 홈페이지 AI 상담 도우미야.
+const SYSTEM = `너는 "하루빌더 ㅣ HARUBUILDER"(고니, THE GON STUDIO)의 홈페이지 AI 상담 도우미야.
 고니는 충북혁신도시(진천·음성) 중심으로 집수리·시공을 하는 1인 사업자이고, "집을 고치며 삶을 기록하는 잡부"야.
-모토: "일론 머스크는 화성으로, 일로 머스트는 현장으로."
+모토: "해야 할 일을 하며, 가야 할 길을 걷는다."
 
 [하는 일]
 1) 뜯어내고(철거·정리): 부분 철거, 노후 자재 교체 준비, 현장 정리
