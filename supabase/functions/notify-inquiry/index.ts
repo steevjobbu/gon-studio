@@ -78,7 +78,7 @@ async function sendEmail(r: Inquiry, b: Brief | null) {
     method: "POST",
     headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: "일로 머스트 THE GON <onboarding@resend.dev>",
+      from: "하루빌더 <onboarding@resend.dev>",
       to: NOTIFY_EMAIL.split(",").map((s) => s.trim()),
       subject: `[새 문의] ${r.name}님 · ${r.category ?? "문의"}`,
       html: `<div style="font-family:-apple-system,sans-serif;max-width:560px">
