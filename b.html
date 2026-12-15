@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>블로그 글 확인 | 하루빌더</title>
+<script src="config.js"></script>
+<style>
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f5f5f2;color:#222;line-height:1.6}
+  .wrap{max-width:640px;margin:0 auto;padding:16px 16px 120px}
+  .meta{font-size:13px;color:#666}
+  h1{font-size:20px;margin:6px 0 12px;line-height:1.4}
+  .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:#e8e8e3}
+  .box{background:#fff;border-radius:12px;padding:16px;white-space:pre-wrap;font-size:15px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .media{font-size:13px;color:#555;margin:10px 2px}
+  .btn{display:block;width:100%;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:700;margin-top:10px;cursor:pointer}
+  .ok{background:#03c75a;color:#fff}
+  .edit{background:#333;color:#fff}
+  textarea{width:100%;box-sizing:border-box;min-height:110px;border:1px solid #ccc;border-radius:10px;padding:10px;font-size:15px;font-family:inherit}
+  .msg{margin:12px 0;padding:12px;border-radius:10px;background:#fff7d6;font-size:15px}
+  .confirm{background:#e9f8ef;border:2px solid #03c75a;border-radius:12px;padding:14px;margin:12px 0}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="loading">불러오는 중…</div>
+  <div id="main" class="hide">
+    <div class="meta"><span id="date"></span> · <span id="kind"></span> · <span class="badge" id="status"></span></div>
+    <h1 id="title"></h1>
+    <div id="msg" class="msg hide"></div>
+    <div id="quick" class="confirm hide">
+      <b>이 글을 올릴까요?</b><br>아래 초록 버튼을 누르면 예정 시간(밤 10시)으로 예약돼요. 밤 10시가 지났으면 바로 올라가요.
+      <button class="btn ok" id="okTop">올려</button>
+    </div>
+    <div class="box" id="body"></div>
+    <div class="media" id="media"></div>
+    <div id="actions">
+      <button class="btn ok" id="ok">올려</button>
+      <p style="margin:18px 0 6px;font-weight:700">고칠 부분이 있으면 적어 주세요</p>
+      <textarea id="note" placeholder="예: 둘째 문단 빼 줘 / 제목을 더 짧게 / 판넬 대신 샌드위치 판넬로"></textarea>
+      <button class="btn edit" id="edit">수정 요청 보내기</button>
+    </div>
+  </div>
+</div>
+<script>
+  const cfg = window.GON_CONFIG || {};
+  const q = new URLSearchParams(location.search);
+  const token = q.get('t') || '';
+  const $ = id => document.getElementById(id);
+  const statusName = { pending:'확인 기다리는 중', approved:'올려 요청됨', edit_requested:'수정 요청됨', processing:'처리 중', done:'처리 완료', cancelled:'취소됨' };
+  async function rpc(fn, body){
+    const r = await fetch(cfg.SUPABASE_URL.replace(/\/$/,'') + '/rest/v1/rpc/' + fn, { method:'POST', headers:{ apikey:cfg.SUPABASE_ANON_KEY, 'Content-Type':'application/json' }, body: JSON.stringify(body) });
+    return r.json();
+  }
+  function showMsg(t){ $('msg').textContent = t; $('msg').classList.remove('hide'); }
+  function render(d){
+    $('loading').classList.add('hide'); $('main').classList.remove('hide');
+    $('title').textContent = d.title || '';
+    $('date').textContent = d.post_date ? d.post_date.slice(5).replace('-','/') + ' 밤 10시' : '';
+    $('kind').textContent = d.kind || '';
+    $('status').textContent = statusName[d.status] || d.status;
+    $('body').textContent = d.draft_text || '';
+    $('media').textContent = d.media_note ? '사진·이미지: ' + d.media_note : '';
+    const open = d.status === 'pending';
+    $('actions').classList.toggle('hide', !open);
+    if (q.get('a') === 'ok' && open) $('quick').classList.remove('hide');
+    if (d.status === 'approved') showMsg('올려 요청을 받았어요. Aside가 30분 안에 예약하고 카톡으로 알려드려요.');
+    if (d.status === 'edit_requested') showMsg('수정 요청을 받았어요. Aside가 30분 안에 고쳐서 카톡으로 다시 보내드려요.\n요청: ' + (d.edit_note || ''));
+    if (d.status === 'done') showMsg(d.result_note || '처리가 끝났어요.');
+  }
+  async function load(){
+    if (!token) { $('loading').textContent = '주소가 잘못됐어요.'; return; }
+    const d = await rpc('blog_get', { p_token: token });
+    if (!d) { $('loading').textContent = '글을 찾을 수 없어요.'; return; }
+    render(d);
+  }
+  async function act(action){
+    const note = $('note').value.trim();
+    if (action === 'edit' && !note) { alert('고칠 부분을 적어 주세요.'); return; }
+    document.querySelectorAll('button').forEach(b => b.disabled = true);
+    const r = await rpc('blog_action', { p_token: token, p_action: action, p_note: note || null });
+    document.querySelectorAll('button').forEach(b => b.disabled = false);
+    if (!r.ok) { alert(r.msg || '처리하지 못했어요.'); }
+    $('quick').classList.add('hide');
+    load();
+  }
+  $('ok').onclick = () => act('approve');
+  $('okTop').onclick = () => act('approve');
+  $('edit').onclick = () => act('edit');
+  load();
+</script>
+</body>
+</html>
