@@ -1,8 +1,8 @@
-# 하루빌더 ㅣ HARUBUILDER
+# iam_thegon ㅣ 더 곤
 
-THE GON STUDIO 브랜드 페이지. 집을 고치며 삶을 기록하는 잡부, 고니.
+THE GON STUDIO 브랜드 페이지. 집을 고치며 삶을 기록하는 잡부, 더 곤.
 
-사이트: https://thegonstudio.vercel.app (illo-must.vercel.app, illomust.vercel.app, surigon.vercel.app 은 이 주소로 자동 연결)
+사이트: https://iamthegon.vercel.app (thegonstudio.vercel.app, illo-must.vercel.app, illomust.vercel.app, surigon.vercel.app 은 이 주소로 자동 연결)
 
 - 정적 페이지: `index.html` (빌드 과정 없음)
 - 배포: Vercel (GitHub `main` 브랜치에 올리면 자동 배포)
