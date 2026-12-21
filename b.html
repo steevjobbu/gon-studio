@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>블로그 글 확인 | 하루빌더</title>
+<title>글 확인 | 하루빌더</title>
 <script src="config.js"></script>
 <style>
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f5f5f2;color:#222;line-height:1.6}
@@ -31,7 +31,7 @@
     <h1 id="title"></h1>
     <div id="msg" class="msg hide"></div>
     <div id="quick" class="confirm hide">
-      <b>이 글을 올릴까요?</b><br>아래 초록 버튼을 누르면 예정 시간(밤 10시)으로 예약돼요. 밤 10시가 지났으면 바로 올라가요.
+      <b>이 글을 올릴까요?</b><br><span id="quickTxt">아래 초록 버튼을 누르면 맥북이 켜지는 밤 10시쯤 올라가요.</span>
       <button class="btn ok" id="okTop">올려</button>
     </div>
     <div class="box" id="body"></div>
@@ -58,7 +58,9 @@
   function render(d){
     $('loading').classList.add('hide'); $('main').classList.remove('hide');
     $('title').textContent = d.title || '';
-    $('date').textContent = d.post_date ? d.post_date.slice(5).replace('-','/') + ' 밤 10시' : '';
+    const dg = d.channel === 'daangn';
+    $('date').textContent = dg ? '당근 소식' : (d.post_date ? '블로그 ' + d.post_date.slice(5).replace('-','/') + ' 밤 10시' : '블로그');
+    if (dg) $('quickTxt').textContent = '아래 초록 버튼을 누르면 맥북이 켜지는 밤 10시쯤 당근 소식으로 올라가요.';
     $('kind').textContent = d.kind || '';
     $('status').textContent = statusName[d.status] || d.status;
     $('body').textContent = d.draft_text || '';
@@ -66,8 +68,8 @@
     const open = d.status === 'pending';
     $('actions').classList.toggle('hide', !open);
     if (q.get('a') === 'ok' && open) $('quick').classList.remove('hide');
-    if (d.status === 'approved') showMsg('올려 요청을 받았어요. Aside가 30분 안에 예약하고 카톡으로 알려드려요.');
-    if (d.status === 'edit_requested') showMsg('수정 요청을 받았어요. Aside가 30분 안에 고쳐서 카톡으로 다시 보내드려요.\n요청: ' + (d.edit_note || ''));
+    if (d.status === 'approved') showMsg('올려 요청을 받았어요. 맥북이 켜지는 밤 10시쯤 올리고 카톡으로 알려드려요.');
+    if (d.status === 'edit_requested') showMsg('수정 요청을 받았어요. 맥북이 켜지는 밤에 고쳐서 카톡으로 다시 보내드려요.\n요청: ' + (d.edit_note || ''));
     if (d.status === 'done') showMsg(d.result_note || '처리가 끝났어요.');
   }
   async function load(){
