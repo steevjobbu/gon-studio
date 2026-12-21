@@ -1,6 +1,6 @@
 // Threads 팔로워 수를 읽어 오는 Vercel 서버리스 함수
 // 결과는 Vercel CDN에 1시간 캐시됩니다. 실패하면 사이트는 원래 적힌 숫자를 그대로 보여 줍니다.
-const USERNAME = "illo_must";
+const USERNAME = "iam_thegon";
 
 export default async function handler(req, res) {
   try {
