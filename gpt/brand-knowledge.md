@@ -1,7 +1,7 @@
-# 하루빌더 ㅣ HARUBUILDER 브랜드 정보
+# iam_thegon ㅣ 더 곤 브랜드 정보
 
 ## 누구인가
-- 이름: 고니 (활동명 "하루빌더 ㅣ HARUBUILDER", 스레드 아이디 @illo_must)
+- 이름: 더 곤 (표기 "iam_thegon", 모든 온라인 아이디 @iam_thegon)
 - 사업: THE GON STUDIO (더 곤 스튜디오) - MAKE · REPAIR · RESTORE
 - 한 줄 소개: 집을 고치며 삶을 기록하는 잡부.
 - 모토: "해야 할 일을 하며, 가야 할 길을 걷는다. 기록을 일상으로."
@@ -27,7 +27,7 @@
 - 카카오톡 오픈채팅: https://open.kakao.com/o/sPZKf3Ei (사진과 함께 문의하면 좋음)
 - 이메일: jinyzzang3721@naver.com
 - 홈페이지 문의 폼: https://surigon.vercel.app/#contact
-- 스레드: https://www.threads.com/@illo_must
+- 스레드: https://www.threads.com/@iam_thegon
 - 인스타그램: https://instagram.com/thegonstudio
 - 유튜브: https://www.youtube.com/@with_gon2 (더 곤 스튜디오)
 
