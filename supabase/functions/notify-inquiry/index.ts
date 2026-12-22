@@ -12,7 +12,7 @@ const RESEND_API_KEY = env("RESEND_API_KEY");
 const NOTIFY_EMAIL = env("NOTIFY_EMAIL");
 const KAKAO_REST_KEY = env("KAKAO_REST_KEY");
 const KAKAO_CLIENT_SECRET = env("KAKAO_CLIENT_SECRET");
-const SITE_URL = env("SITE_URL") || "https://surigon.vercel.app";
+const SITE_URL = env("SITE_URL") || "https://iamthegon.vercel.app";
 const FN_BASE = `${env("SUPABASE_URL")}/functions/v1/notify-inquiry`;
 const REDIRECT_URI = `${FN_BASE}/kakao/callback`;
 
@@ -99,7 +99,7 @@ async function sendEmail(r: Inquiry, b: Brief | null) {
           <div style="padding:12px;background:#f7f7f7;border-radius:8px;white-space:pre-wrap">${esc(b.reply)}</div>
           <p style="margin:8px 0 0;font-size:12px;color:#888">AI가 쓴 초안이에요. 보내기 전에 한 번 확인해 주세요.</p>
         </div>` : ""}
-        <p style="color:#888;font-size:13px;margin-top:20px">surigon.vercel.app 문의 폼에서 보낸 알림입니다.</p></div>`,
+        <p style="color:#888;font-size:13px;margin-top:20px">iamthegon.vercel.app 문의 폼에서 보낸 알림입니다.</p></div>`,
     }),
   });
   return `email: ${res.status} ${res.ok ? "" : await res.text()}`;
