@@ -5,7 +5,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const env = (k: string) => Deno.env.get(k) ?? "";
 const OPENAI_API_KEY = env("OPENAI_API_KEY");
 const MODEL = env("OPENAI_MODEL") || "gpt-4.1-mini";
-const ALLOWED = (env("ALLOWED_ORIGINS") || "https://surigon.vercel.app").split(",").map((s) => s.trim());
+const ALLOWED = (env("ALLOWED_ORIGINS") || "https://iamthegon.vercel.app").split(",").map((s) => s.trim());
 const PER_IP_DAILY = Number(env("CHAT_PER_IP_DAILY") || 30);
 const GLOBAL_DAILY = Number(env("CHAT_GLOBAL_DAILY") || 400);
 const SERVICE_KEY = env("SUPABASE_SERVICE_ROLE_KEY") || (() => {
