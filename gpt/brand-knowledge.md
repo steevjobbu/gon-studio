@@ -26,9 +26,9 @@
 - 전화: 010-2977-3721
 - 카카오톡 오픈채팅: https://open.kakao.com/o/sPZKf3Ei (사진과 함께 문의하면 좋음)
 - 이메일: jinyzzang3721@naver.com
-- 홈페이지 문의 폼: https://surigon.vercel.app/#contact
+- 홈페이지 문의 폼: https://iamthegon.vercel.app/#contact
 - 스레드: https://www.threads.com/@iam_thegon
-- 인스타그램: https://instagram.com/thegonstudio
+- 인스타그램: https://instagram.com/iam_thegon
 - 유튜브: https://www.youtube.com/@with_gon2 (더 곤 스튜디오)
 
 ## 글 스타일 (스레드)
