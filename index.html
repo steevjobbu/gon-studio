@@ -208,11 +208,11 @@
   <div class="wrap">
     <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true">G</span>iam_thegon <small>ㅣ 더 곤</small></a>
     <nav class="links">
+      <a href="#contact">문의</a>
       <a href="#story">이야기</a>
       <a href="#work">하는 일</a>
       <a href="#series">인생 수리</a>
       <a href="#channels">채널</a>
-      <a href="#contact">문의</a>
     </nav>
     <a href="#contact" class="btn btn-dark">수리 문의</a>
   </div>
@@ -250,6 +250,45 @@
     </div>
   </div>
 
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact">
+      <div class="reveal">
+        <span class="mono tag">CONTACT</span>
+        <h2 style="font-family:var(--serif);font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.25;margin-top:14px">어디가 불편하신가요?</h2>
+        <p style="color:var(--ink-2);margin-top:16px;font-size:17px">작은 수리도 괜찮습니다. 문의를 남겨 주시면 확인 후 직접 연락드릴게요.</p>
+        <div class="quick">
+          <a href="tel:01029773721"><div><b>전화하기</b><span>010-2977-3721</span></div><i>☎</i></a>
+          <a href="https://open.kakao.com/o/sPZKf3Ei" target="_blank" rel="noopener"><div><b>카카오톡 문의</b><span>오픈채팅으로 사진과 함께</span></div><i>↗</i></a>
+          <a href="https://www.daangn.com/kr/local-profile/%EC%8A%AC%EA%B8%B0%EB%A1%9C%EC%9A%B4-%EC%88%98%EB%A6%AC%EC%83%9D%ED%99%9C-brucnftg4jyo/" target="_blank" rel="noopener"><div><b>당근 비즈프로필</b><span>'슬기로운 수리생활' 후기 보기</span></div><i>↗</i></a>
+          <a href="https://www.threads.com/@iam_thegon" target="_blank" rel="noopener"><div><b>스레드 DM</b><span>메시지로 편하게 문의</span></div><i>@</i></a>
+          <a href="mailto:jinyzzang3721@naver.com"><div><b>이메일</b><span>jinyzzang3721@naver.com</span></div><i>✉</i></a>
+        </div>
+      </div>
+      <form id="inquiry" class="reveal" novalidate>
+        <div class="row">
+          <label>이름<input name="name" required maxlength="40" placeholder="홍길동" /></label>
+          <label>연락처<input name="phone" required maxlength="30" inputmode="tel" placeholder="010-0000-0000" /></label>
+        </div>
+        <div class="row">
+          <label>지역<input name="area" maxlength="60" placeholder="예: 진천군 덕산읍" /></label>
+          <label>문의 유형
+            <select name="category">
+              <option>집수리 · 보수</option>
+              <option>철거 · 정리</option>
+              <option>시공 · 공간 개선</option>
+              <option>기타 문의</option>
+            </select>
+          </label>
+        </div>
+        <label>내용<textarea name="message" required maxlength="2000" placeholder="어떤 곳이 어떻게 불편하신지 편하게 적어 주세요."></textarea></label>
+        <label class="agree"><input type="checkbox" name="agree" required /> 상담을 위한 개인정보(이름, 연락처) 수집에 동의합니다.</label>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+        <button class="btn btn-dark" type="submit">문의 남기기</button>
+        <div class="status" id="status" role="status"></div>
+      </form>
+    </div>
+  </section>
   <!-- STORY -->
   <section id="story">
     <div class="wrap story">
@@ -393,45 +432,6 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="wrap contact">
-      <div class="reveal">
-        <span class="mono tag">CONTACT</span>
-        <h2 style="font-family:var(--serif);font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.25;margin-top:14px">어디가 불편하신가요?</h2>
-        <p style="color:var(--ink-2);margin-top:16px;font-size:17px">작은 수리도 괜찮습니다. 문의를 남겨 주시면 확인 후 직접 연락드릴게요.</p>
-        <div class="quick">
-          <a href="tel:01029773721"><div><b>전화하기</b><span>010-2977-3721</span></div><i>☎</i></a>
-          <a href="https://open.kakao.com/o/sPZKf3Ei" target="_blank" rel="noopener"><div><b>카카오톡 문의</b><span>오픈채팅으로 사진과 함께</span></div><i>↗</i></a>
-          <a href="https://www.daangn.com/kr/local-profile/%EC%8A%AC%EA%B8%B0%EB%A1%9C%EC%9A%B4-%EC%88%98%EB%A6%AC%EC%83%9D%ED%99%9C-brucnftg4jyo/" target="_blank" rel="noopener"><div><b>당근 비즈프로필</b><span>'슬기로운 수리생활' 후기 보기</span></div><i>↗</i></a>
-          <a href="https://www.threads.com/@iam_thegon" target="_blank" rel="noopener"><div><b>스레드 DM</b><span>메시지로 편하게 문의</span></div><i>@</i></a>
-          <a href="mailto:jinyzzang3721@naver.com"><div><b>이메일</b><span>jinyzzang3721@naver.com</span></div><i>✉</i></a>
-        </div>
-      </div>
-      <form id="inquiry" class="reveal" novalidate>
-        <div class="row">
-          <label>이름<input name="name" required maxlength="40" placeholder="홍길동" /></label>
-          <label>연락처<input name="phone" required maxlength="30" inputmode="tel" placeholder="010-0000-0000" /></label>
-        </div>
-        <div class="row">
-          <label>지역<input name="area" maxlength="60" placeholder="예: 진천군 덕산읍" /></label>
-          <label>문의 유형
-            <select name="category">
-              <option>집수리 · 보수</option>
-              <option>철거 · 정리</option>
-              <option>시공 · 공간 개선</option>
-              <option>기타 문의</option>
-            </select>
-          </label>
-        </div>
-        <label>내용<textarea name="message" required maxlength="2000" placeholder="어떤 곳이 어떻게 불편하신지 편하게 적어 주세요."></textarea></label>
-        <label class="agree"><input type="checkbox" name="agree" required /> 상담을 위한 개인정보(이름, 연락처) 수집에 동의합니다.</label>
-        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
-        <button class="btn btn-dark" type="submit">문의 남기기</button>
-        <div class="status" id="status" role="status"></div>
-      </form>
-    </div>
-  </section>
 </main>
 
 <footer>
