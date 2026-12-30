@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /b.html
+
+Sitemap: https://iamthegon.vercel.app/sitemap.xml
