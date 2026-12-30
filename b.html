@@ -59,8 +59,9 @@
     $('loading').classList.add('hide'); $('main').classList.remove('hide');
     $('title').textContent = d.title || '';
     const dg = d.channel === 'daangn';
-    const dc = d.channel === 'daangn_community';
-    $('date').textContent = dc ? '당근 · 폰에서 복사해서 직접 올리기' : dg ? '당근 소식' : (d.post_date ? '블로그 ' + d.post_date.slice(5).replace('-','/') + ' 밤 10시' : '블로그');
+    const dm = d.channel === 'daangn_moim';
+    const dc = d.channel === 'daangn_community' || dm;
+    $('date').textContent = dm ? '당근 모임 · 폰에서 복사해서 직접 올리기' : dc ? '당근 동네생활 · 폰에서 복사해서 직접 올리기' : dg ? '당근 소식' : (d.post_date ? '블로그 ' + d.post_date.slice(5).replace('-','/') + ' 밤 10시' : '블로그');
     if (dg) $('quickTxt').textContent = '아래 초록 버튼을 누르면 맥북이 켜지는 밤 10시쯤 당근 소식으로 올라가요.';
     $('kind').textContent = d.kind || '';
     $('status').textContent = dc ? '글을 길게 눌러 복사하세요' : (statusName[d.status] || d.status);
