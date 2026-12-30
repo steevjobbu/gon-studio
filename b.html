@@ -59,13 +59,14 @@
     $('loading').classList.add('hide'); $('main').classList.remove('hide');
     $('title').textContent = d.title || '';
     const dg = d.channel === 'daangn';
-    $('date').textContent = dg ? '당근 소식' : (d.post_date ? '블로그 ' + d.post_date.slice(5).replace('-','/') + ' 밤 10시' : '블로그');
+    const dc = d.channel === 'daangn_community';
+    $('date').textContent = dc ? '당근 · 폰에서 복사해서 직접 올리기' : dg ? '당근 소식' : (d.post_date ? '블로그 ' + d.post_date.slice(5).replace('-','/') + ' 밤 10시' : '블로그');
     if (dg) $('quickTxt').textContent = '아래 초록 버튼을 누르면 맥북이 켜지는 밤 10시쯤 당근 소식으로 올라가요.';
     $('kind').textContent = d.kind || '';
-    $('status').textContent = statusName[d.status] || d.status;
+    $('status').textContent = dc ? '글을 길게 눌러 복사하세요' : (statusName[d.status] || d.status);
     $('body').textContent = d.draft_text || '';
     $('media').textContent = d.media_note ? '사진·이미지: ' + d.media_note : '';
-    const open = d.status === 'pending';
+    const open = d.status === 'pending' && !dc;
     $('actions').classList.toggle('hide', !open);
     if (q.get('a') === 'ok' && open) $('quick').classList.remove('hide');
     if (d.status === 'approved') showMsg('올려 요청을 받았어요. 맥북이 켜지는 밤 10시쯤 올리고 카톡으로 알려드려요.');
